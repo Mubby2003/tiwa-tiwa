@@ -51,11 +51,16 @@ if (inquiryForm && formStatus) {
       `Order type: ${values.get('orderType') || 'Not specified'}`,
       `Date: ${values.get('date') || 'Not specified'}`,
       `Guest count: ${values.get('guests') || 'Not specified'}`,
-      `City or ZIP: ${values.get('area') || 'Not specified'}`,
+      `City or US ZIP: ${values.get('area') || 'Not specified'}`,
+      `Pickup or delivery: ${values.get('fulfillment') || 'Not sure yet'}`,
       `Budget: ${values.get('budget') || 'Not specified'}`,
+      `Servings: ${values.get('servings') || 'Same as guest count / not specified'}`,
       `Dishes: ${values.get('details') || 'Not specified'}`,
       `Spice preference: ${values.get('spice') || 'Not specified'}`,
-      `Allergies or dietary notes: ${values.get('allergies') || 'None listed'}`
+      `Allergies or dietary notes: ${values.get('allergies') || 'None listed'}`,
+      `Name: ${values.get('customerName') || 'Not specified'}`,
+      `Phone: ${values.get('phone') || 'Not specified'}`,
+      `Email: ${values.get('email') || 'Not provided'}`
     ];
     try {
       await navigator.clipboard.writeText(lines.join('\n'));
@@ -67,3 +72,4 @@ if (inquiryForm && formStatus) {
     }
   });
 }
+
